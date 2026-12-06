@@ -14,3 +14,5 @@ data/raw/*
 # OS files
 .DS_Store
 Thumbs.db
+
+.VSCODE
