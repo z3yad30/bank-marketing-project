@@ -40,7 +40,7 @@
 | Missing `year` column & missing calendar months | `month` (missing `year`, `jan`, `feb`) | `41,188` rows (`jan`, `feb` absent; `sep` 2008 absent) | If splitting/re-joining economic indicators in Task 3, infer `year` (2008 / 2009 / 2010) from the `26` sequential chronological row blocks before joining on `(month, year)` — joining on `month` alone causes many-to-many row duplication! |
 | No unique client identifier | Dataset-wide (missing `client_id`) | `41,188` rows (`100%`) | Treat each row as a call (not a guaranteed unique customer) and note non-independence of repeat contacts across campaigns. |
 | Punctuation & string formatting inconsistencies | `job`, `education`, `marital`, economic columns | `10,422` `'admin.'`; `6` dotted `education` values; `5` dotted econ column names | Keep agreed column names intact; optionally clean display labels (e.g., `'admin.'` -> `'admin'`) in `bank_clean.csv` ONLY if documented in `02_prep_log.md` and shared with Tasks 4–6. Note `'divorced'` includes widowed. |
-| Temporal & channel sampling skew | `month`, `contact`, economic indicators | `67.23%` calls in 2008 (`3.09%–6.09%` yes except small `oct` batch) vs `5.00%` in 2010 (`45%–58%` yes) | Do not treat `month` conversion differences as pure seasonality; report macro context (`euribor3m`, `nr.employed`) alongside `month` and use stratified/time-aware validation notes. |
+| Temporal & channel sampling skew | `month`, `contact`, economic indicators | `67.23%` calls in 2008 (`3.09%–6.09%` yes except the tiny `oct` and `dec` blocks) vs `5.00%` in 2010 (`45.31%–57.55%` yes) | Do not treat `month` conversion differences as pure seasonality; report macro context (`euribor3m`, `nr.employed`) alongside `month` and use stratified/time-aware validation notes. |
 
 ---
 
@@ -73,7 +73,7 @@
 1. **Privacy:** Direct personal identifiers (names, phone numbers, IDs, addresses, `client_id`) are absent. Quasi-identifiers (`age`, `job`, `marital`, `education`, `month`, `day_of_week`) remain, so all outputs and dashboards must stay aggregated and never spotlight individual rare records.
 2. **Age of the Data:** Data spans **May 2008 to November 2010** (>15 years old) during the European financial crisis (`euribor3m` shifted from `~5.0%` down to `~0.63%–1.3%`). Interest-rate sensitivity and channel preferences (telemarketing vs. digital/mobile banking) have evolved significantly since 2010.
 3. **Single-Bank Scope:** Drawn from **one Portuguese bank** only; findings cannot be assumed to generalize directly to other banks, countries, or products, and lack of call cost/deposit revenue figures prevents direct financial ROI calculation.
-4. **Correlation vs. Causation:** Observational campaign records show associations under the bank's 2008–2010 targeting rules (for example, `2010` had `5.00%` of call volume but `45%–58%` conversion rates alongside low Euribor and smaller targeted campaigns). No column should be interpreted as directly causing subscription.
+4. **Correlation vs. Causation:** Observational campaign records show associations under the bank's 2008–2010 targeting rules (for example, `2010` had `5.00%` of call volume but `45.31%–57.55%` conversion rates alongside low Euribor and smaller targeted campaigns). No column should be interpreted as directly causing subscription.
 
 ---
 
