@@ -35,10 +35,18 @@ reproduces the same numbers.
 
 ## Screenshots
 
-`dashboard/screenshots/` holds one PNG per page, named after the page number and topic, for example
-`page1_customer_behavior.png`. Screenshots have to be taken from Power BI Desktop on a machine where the report is
-open; they are not produced by the notebooks. The folder is empty until the report owner adds them, and the
-`docs`/report pages reference the same pictures.
+`dashboard/screenshots/` holds one PNG per report page, captured from Power BI Desktop:
+
+| File | Page |
+|---|---|
+| `page_customer_segments.png` | 2. Understanding Which Customer Segments Respond Better |
+| `page_campaign_timing.png` | 3. Evaluating Contact Strategies, Campaign Timing & Customer Response |
+| `page_economic_context.png` | 4. Exploring the Relationship Between Economic Conditions and Subscription Behavior |
+| `page_recommendations.png` | 5. Turning Data Insights into Smarter Marketing Decisions |
+
+The screenshot of page 1 (Understanding Customer Behavior & Campaign Performance, the KPI cards) is still missing;
+add it as `page_overview.png` the next time the report is open in Power BI Desktop. Screenshots are not produced by
+the notebooks, so they have to be re-taken by hand whenever a page changes.
 
 ## Notes
 
