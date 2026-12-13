@@ -18,8 +18,8 @@ and is reproducible with `scripts/time_split_check.py`.
 1. **The campaign works, but it is spread too thin.** 4,639 of 41,176 calls ended in a subscription, 11.27%
    (`docs/eda_insights.md`, Finding 1). The other 88.73% of the calling effort produced nothing, and the bank has no
    way to tell in advance which call is which.
-2. **Two facts about a client predict more than anything else in the file.** A client whose last campaign ended in a
-   subscription converts at 65.11%, against 8.83% for a client the bank has never called
+2. **The strongest client-level factors are the previous campaign outcome and the contact channel.** A client whose
+   last campaign ended in a subscription converts at 65.11%, against 8.83% for a client the bank has never called
    (`docs/eda_insights.md`, Finding 2). Cellular contact converts at 14.74% against 5.23% for telephone
    (`docs/eda_insights.md`, Finding 3).
 3. **Ranking the list is worth more than any single segment rule.** The Task 5 logistic regression puts 64.44% of all
@@ -69,8 +69,9 @@ the level of list ranking and segment rules, not at the level of an individual c
 Source: `docs/eda_insights.md`, Finding 2.
 
 **What it means.** The 1,373 clients with a successful previous campaign are 3.33% of the calls in the file but they
-hold 19.27% of all subscriptions in it. A campaign that starts with that list and works down converts roughly seven
-times better than the file average for its first block of calls, at no extra cost per call. This is the cheapest
+hold 19.27% of all subscriptions in it. A campaign that starts with that list and works down converts at 5.8 times
+the file average for its first block of calls (65.11% against 11.27%), and 7.4 times the 8.83% rate for clients the
+bank has never called, at no extra cost per call. This is the cheapest
 single improvement available to the bank, because it needs no new model and no new data: it is a filter on a column
 the bank already stores.
 
@@ -265,9 +266,9 @@ tenth of the list.
 | 10 | 824 | 26 | 3.16% | 100.00% | 0.28 |
 
 **What it means.** The ranking is not a gentle slope. The top tenth converts at 50.36%, the second at 22.21%, and
-from the third decile down every group converts *below* the 11.27% base rate. In business terms, half of the scored
-list is worse than calling at random, and the bank should be willing to stop at a cut-off rather than work the whole
-file. This is also the argument for using the score as a filter on the existing base rather than as a replacement for
+from the third decile down every group converts *below* the 11.27% base rate. In business terms, eight of the ten
+deciles — 80% of the scored list — are worse than calling at random, and the bank should be willing to stop at a
+cut-off rather than work the whole file. This is also the argument for using the score as a filter on the existing base rather than as a replacement for
 campaign judgement.
 
 ### 4.4 What drives the score, with a warning
@@ -322,7 +323,7 @@ expected benefit per unit of effort, not by the size of the number in the eviden
   call in that order up to a cut-off chosen by calling capacity. Export the score with the campaign list so the
   calling floor works one list, not two.
 - **Evidence.** Top 20% of the scored list captures 64.44% of subscribers, lift 3.22; top 10% captures 44.72%
-  (`docs/model_comparison.md`). Bottom half of the list converts below the base rate (section 4.3).
+  (`docs/model_comparison.md`). Deciles 3 to 10 — 80% of the list — all convert below the base rate (section 4.3).
 - **Effect.** Reaching 598 subscribers needs 1,648 calls with the ranking against about 5,307 calls without it
   (section 6).
 - **Check.** Record the realised conversion rate of each decile in the next campaign and compare it with 50.36%,
@@ -336,8 +337,8 @@ expected benefit per unit of effort, not by the size of the number in the eviden
 - **Evidence.** 65.11% conversion for previous success against 8.83% for never-called; those 1,373 clients are 3.33%
   of the file and 19.27% of all subscriptions (`docs/eda_insights.md`, Finding 2). Retired × success 74.05%, student ×
   success 71.19% (`docs/model_comparison.md`).
-- **Effect.** The first block of calls converts about seven times better than the file average, with no modelling
-  effort and no new data.
+- **Effect.** The first block of calls converts at 5.8 times the file average, and 7.4 times the rate for clients the
+  bank has never called, with no modelling effort and no new data.
 - **Check.** Compare the block's realised rate with 65.11%; watch for fatigue if the same clients are called every
   campaign.
 
@@ -361,6 +362,11 @@ expected benefit per unit of effort, not by the size of the number in the eviden
   4+ bucket against 7.67 on the first contact (`docs/eda_insights.md`, Finding 6).
 - **Effect.** The 4+ bucket is 18.54% of calls for 11.96% of subscriptions. Capping it returns roughly one call in
   five to the campaign without touching the clients who matter most.
+- **Caveat on the count.** 18.54% is the share of *rows* whose `campaign` value is 4 or more. Counted as attempts,
+  the calls after the third are 26.52% of all attempts (28,043 of 105,735, computed from the `campaign` column of
+  `data/processed/bank_clean.csv`), because each of those rows carries several attempts. This document keeps the
+  assignment's definition — one row is one call — so every rate stays on rows; a calling floor sizing its capacity
+  should use the attempt share.
 - **Check.** Track subscribers lost from the capped bucket against calls saved; if the model's top-decile exceptions
   hold up, tighten the cap for the rest of the list.
 
@@ -438,9 +444,7 @@ Both are inputs the bank must supply.
 
 Worked example, to show the shape and not as a claim about the bank's economics: at `C` = €10 per completed call, the
 top-20% approach spends €16,480 to reach 598 subscribers, and an unranked list spends €53,070 to reach the same 598.
-The difference is €36,590 per campaign block, before any deposit value is counted. With `V` plugged in, the same
-formula gives the break-even lift the campaign needs: the ranking pays for itself as long as it saves more calls than
-`V` costs per subscriber.
+The difference is €36,590 per campaign block, before any deposit value is counted.
 
 ### 6.4 What cannot be claimed
 
@@ -458,8 +462,10 @@ telephone, and three attempts beat four.
    have all changed since. Every rate in this document describes that period.
 2. **One bank, one country, one product.** A single Portuguese bank's term-deposit telemarketing. The findings are a
    starting hypothesis for another bank, not a transferable benchmark.
-3. **`unknown` is information, not noise.** 10,700 cells (25.98%) are `unknown` (`docs/01_quality_issues.md`, section
-   3.1). They were kept as their own category because they convert differently: `default = unknown` at 5.15% against
+3. **`unknown` is information, not noise.** 10,700 rows (25.98%) of the raw 41,188-row file carry at least one
+   `unknown` value, so the shares below are quoted on the raw file before the 12 duplicates were dropped
+   (`docs/01_quality_issues.md`, section 3.1). They were kept as their own category because they convert differently:
+   `default = unknown` at 5.15% against
    12.88% for `no`, `education = unknown` at 14.50% against 11.12% known. Treating them as missing and imputing would
    have thrown away a real signal, and reading them as "the client refused to answer" is an assumption about how the
    field was captured.
@@ -498,15 +504,14 @@ from `data/processed/bank_clean.csv` before publication. The two sources agree: 
 11.27%; `poutcome` 65.11% / 14.23% / 8.83%; `contact` 14.74% / 5.23%; campaign buckets 13.04% / 11.22% / 7.27%;
 marital 14.01% / 10.32% / 10.17%; job 31.43% / 25.26% / 6.90%.
 
-Two points to fix in the Task 6 report, both cosmetic and both outside this task's files:
+The dashboard's cards and slices agree with these figures: 41K calls, 5K subscriptions, 11.27% and 258.32 s on the
+overview page, and the segment pages reproduce the rates above.
 
-1. **The overview donut shows the pre-cleaning counts.** It labels 4.64K subscribed and 36.54K not subscribed, which
-   sum to 41,188 — the raw file before the 12 duplicate rows were dropped (`docs/01_quality_issues.md`, section 1).
-   Every other visual and the four cards use the cleaned file: 4,639 and 36,537. The donut should be re-pointed at
-   `bank_clean.csv` so a reader who adds the two slices gets 41,176.
-2. **The education chart plots `illiterate` at 22.22%** on 18 calls. The Task 4 figure deliberately leaves it out
-   (`docs/eda_insights.md`, "Other patterns checked"); the dashboard keeps it, so the two visuals rank the education
-   groups differently at the top. Either annotate the 18 calls on the dashboard or drop the bar.
+One point to fix in the Task 6 report, cosmetic and outside this task's files:
+
+- **The education chart plots `illiterate` at 22.22%** on 18 calls. The Task 4 figure deliberately leaves it out
+  (`docs/eda_insights.md`, "Other patterns checked"); the dashboard keeps it, so the two visuals rank the education
+  groups differently at the top. Either annotate the 18 calls on the dashboard or drop the bar.
 
 ---
 
