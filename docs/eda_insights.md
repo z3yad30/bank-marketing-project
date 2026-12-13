@@ -1,6 +1,6 @@
 # EDA and Visualization Insights
 
-- **Task:** Task 4 — EDA and Visualization (`task-04-eda`)
+- **Task:** Task 4 — EDA and Visualization (`task-04-eda-dashboard-fixes`)
 - **Owner:** Bassant Elkady
 - **Notebook:** [`notebooks/03_eda.ipynb`](../notebooks/03_eda.ipynb) (runs top to bottom, re-creates every figure)
 - **Data:** `data/processed/bank_clean.csv` — 41,176 calls, 30 columns, produced by Task 3
@@ -78,8 +78,10 @@ rates of the large groups. It is a reason to test the segment, not a firm per-cl
 | 2 to 3 | 15,908 | 1,785 | 11.22% |
 | 4 or more | 7,634 | 555 | **7.27%** |
 
-The first call converts **1.79 times** more often than the fourth and later calls, and the average campaign already
-makes 2.57 contacts per client (median 2, maximum 56) (Figure 6).
+The first call converts **1.79 times** more often than the fourth and later calls (Figure 6, right panel). The
+campaign distribution itself is a long tail (Figure 6, left panel): the mean is **2.57** contacts, the median is
+**2**, the maximum is **56**, and **81.46%** of all calls fall inside the first three contacts. Only 157 calls go
+beyond 20 contacts, so the "4 or more" bucket is driven by a small set of heavily retried clients.
 
 *Caveat:* the direction of this relationship is not established. Agents may keep calling clients who seem
 reachable, and a client who has already said no is contacted again, so the low rate at 4+ contacts is partly a
@@ -127,9 +129,13 @@ explain why the exclusion matters.
 
 - **Education** (Figure 4): the `unknown` group converts at 14.51% (251 of 1,730) and `university_degree` at 13.72%
   (1,669 of 12,164), while `basic_9y` is lowest at 7.82% (473 of 6,045). The 18 `illiterate` calls (22.22%) are too
-  few to interpret and are left out of the chart.
-- **Marital status and loan status** are charted in the dashboard (Task 6). They were left out of the 12 figures here
-  to stay inside the required range, and neither separates the outcomes as sharply as `poutcome`, `contact` or `job`.
+  few to interpret and are left out of the chart, although the key-numbers cell prints them as the raw highest.
+- **Marital status** (Figure 4, right panel): single clients convert at **14.01%** (1,620 of 11,564), divorced clients
+  at **10.32%** (476 of 4,611) and married clients at **10.17%** (2,543 of 25,001), so single clients convert **1.38
+  times** more often than married ones. The gap is far smaller than the gaps for `poutcome`, `contact` or `job`, so
+  marital status is a supporting signal, not a ranking rule on its own.
+- **Loan status** is charted in the dashboard (Task 6) only. It does not separate the outcomes as sharply as
+  `poutcome`, `contact` or `job`, so it stayed out of the 12 figures.
 - **No variable combination in this EDA is a targeting rule on its own.** Task 5 builds the ranked model that combines
   them, and Task 7 turns the findings into recommendations.
 
@@ -140,9 +146,9 @@ explain why the exclusion matters.
 | `fig01_target_distribution.png` | Subscribed vs not subscribed across all 41,176 calls, with the 7.88 : 1 imbalance |
 | `fig02_age_distribution_and_rate.png` | Age distribution by outcome, and subscription rate by age group |
 | `fig03_subscription_rate_by_job.png` | Subscription rate by job, bars labelled with call counts |
-| `fig04_subscription_rate_by_education.png` | Subscription rate by education (groups with at least 100 calls) |
+| `fig04_subscription_rate_by_education_and_marital.png` | Subscription rate by education (groups with at least 100 calls) and by marital status, side by side |
 | `fig05_subscription_rate_by_contact.png` | Cellular vs telephone conversion |
-| `fig06_subscription_rate_by_campaign_bucket.png` | Conversion against the number of contacts in the campaign |
+| `fig06_campaign_distribution_and_rate.png` | Distribution of contacts per campaign (the long tail) and conversion by campaign bucket |
 | `fig07_subscription_rate_by_poutcome.png` | Conversion by previous campaign outcome |
 | `fig08_monthly_volume_and_rate.png` | Monthly conversion rate and monthly call volume, side by side |
 | `fig09_subscription_rate_by_day_of_week.png` | Conversion by day of week |

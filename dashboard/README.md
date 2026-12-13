@@ -17,6 +17,13 @@ The report reads **`data/processed/bank_clean.csv`** (41,176 calls, 30 columns).
 notebook and the insights document all describe one dataset. The dashboard does not use `bank_model.csv`: it has no
 `duration` column, and call duration is one of the dashboard cards.
 
+The CSV path stored inside `bank_marketing.pbix` today is
+`C:\Users\P.C\Downloads\DA_Project\bank_clean.csv`. That is an absolute path on the machine the report was built
+on, not the repository copy: Power Query reads it with
+`Csv.Document(File.Contents("C:\Users\P.C\Downloads\DA_Project\bank_clean.csv"), [Delimiter=",", Columns=30, Encoding=1252, QuoteStyle=QuoteStyle.None])`.
+Anyone opening the report on another machine sees a broken source until they run the Change Source steps below. The
+file name, the 30 columns and the comma delimiter match the repository copy of `bank_clean.csv`.
+
 ## How to refresh the dashboard on your machine
 
 1. Download or pull the repository so that `data/processed/bank_clean.csv` exists locally.

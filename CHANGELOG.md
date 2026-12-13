@@ -4,9 +4,10 @@ All notable changes to this project are listed here (newest first).
 
 | Date | Who | Change |
 |---|---|---|
+| 2026-12-13 | Bassant Elkady, Fatma | Task 4 + Task 6 review fixes: marital status added as a second panel in `fig04`, the campaign distribution added beside the campaign rate chart in `fig06`, a one-line insight under every figure in `notebooks/03_eda.ipynb`, the branch name corrected in `docs/eda_insights.md`, and the report's exact CSV path added to `dashboard/README.md` |
 | 2026-12-13 | Fatma | Task 6: added the dashboard page screenshots for all five pages (`dashboard/screenshots/`: overview, customer segments, campaign timing, economic context, recommendations) |
-| 2026-12-13 | Project Lead | Task 4 (Bassant Elkady): completed `notebooks/03_eda.ipynb` as an executed EDA notebook that runs top to bottom, exported 12 figures to `figures/`, and rewrote `docs/eda_insights.md` as 8 findings with computed numbers |
-| 2026-12-13 | Project Lead | Task 6 (Fatma): renamed `dashboard/DA_Project.pbix` to `dashboard/bank_marketing.pbix`, added `dashboard/dax_measures.md` (measures, columns, pages) and `dashboard/README.md` (data source and refresh steps) |
+| 2026-12-13 | Bassant Elkady | Task 4: completed `notebooks/03_eda.ipynb` as an executed EDA notebook that runs top to bottom, exported 12 figures to `figures/`, and rewrote `docs/eda_insights.md` as 8 findings with computed numbers |
+| 2026-12-13 | Fatma | Task 6: renamed `dashboard/DA_Project.pbix` to `dashboard/bank_marketing.pbix`, added `dashboard/dax_measures.md` (measures, columns, pages) and `dashboard/README.md` (data source and refresh steps) |
 | 2026-12-07 | Project Team | Task 5: added combined customer segments, lift cutoffs, model interpretation and feature sensitivity; regenerated lean-feature model outputs with source row IDs |
 | 2026-12-06 | Project Team | Task 3: kept `euribor3m` at call level during the economic split and removed Colab-only loading code |
 | 2026-12-06 | Project Team | Task 2: expanded the monthly-block table and corrected conversion-rate ranges |
