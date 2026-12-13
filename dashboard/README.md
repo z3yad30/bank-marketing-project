@@ -39,14 +39,14 @@ reproduces the same numbers.
 
 | File | Page |
 |---|---|
+| `page_overview.png` | 1. Understanding Customer Behavior & Campaign Performance (KPI cards, subscription donut, age and contact charts) |
 | `page_customer_segments.png` | 2. Understanding Which Customer Segments Respond Better |
 | `page_campaign_timing.png` | 3. Evaluating Contact Strategies, Campaign Timing & Customer Response |
 | `page_economic_context.png` | 4. Exploring the Relationship Between Economic Conditions and Subscription Behavior |
 | `page_recommendations.png` | 5. Turning Data Insights into Smarter Marketing Decisions |
 
-The screenshot of page 1 (Understanding Customer Behavior & Campaign Performance, the KPI cards) is still missing;
-add it as `page_overview.png` the next time the report is open in Power BI Desktop. Screenshots are not produced by
-the notebooks, so they have to be re-taken by hand whenever a page changes.
+All five pages are covered. Screenshots are not produced by the notebooks, so they have to be re-taken by hand
+whenever a page changes; keep the same file names so the report and presentation can link to them.
 
 ## Notes
 
