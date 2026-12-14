@@ -1,0 +1,6 @@
+# Extra packages for the model UI.
+# The project's own requirements.txt is unchanged: pandas, numpy and
+# scikit-learn already come from it, so this file only adds the two packages
+# the app needs on top.
+streamlit>=1.30
+joblib>=1.3
