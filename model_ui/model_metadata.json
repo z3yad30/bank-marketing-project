@@ -1,0 +1,194 @@
+{
+  "model_name": "Logistic Regression",
+  "feature_columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ],
+  "categorical_columns": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome"
+  ],
+  "numerical_columns": [
+    "age",
+    "campaign",
+    "pdays",
+    "previous",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ],
+  "categorical_options": {
+    "job": [
+      "admin",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed"
+    ],
+    "marital": [
+      "divorced",
+      "married",
+      "single"
+    ],
+    "education": [
+      "basic_4y",
+      "basic_6y",
+      "basic_9y",
+      "high_school",
+      "illiterate",
+      "professional_course",
+      "university_degree",
+      "unknown"
+    ],
+    "default": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "housing": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "loan": [
+      "no",
+      "unknown",
+      "yes"
+    ],
+    "contact": [
+      "cellular",
+      "telephone"
+    ],
+    "month": [
+      "apr",
+      "aug",
+      "dec",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "day_of_week": [
+      "fri",
+      "mon",
+      "thu",
+      "tue",
+      "wed"
+    ],
+    "poutcome": [
+      "failure",
+      "nonexistent",
+      "success"
+    ]
+  },
+  "categorical_defaults": {
+    "job": "admin",
+    "marital": "married",
+    "education": "university_degree",
+    "default": "no",
+    "housing": "yes",
+    "loan": "no",
+    "contact": "cellular",
+    "month": "may",
+    "day_of_week": "thu",
+    "poutcome": "nonexistent"
+  },
+  "numeric_defaults": {
+    "age": 38.0,
+    "campaign": 2.0,
+    "pdays": 999.0,
+    "previous": 0.0,
+    "emp.var.rate": 1.1,
+    "cons.price.idx": 93.749,
+    "cons.conf.idx": -41.8,
+    "euribor3m": 4.857,
+    "nr.employed": 5191.0
+  },
+  "numeric_bounds": {
+    "age": {
+      "min": 17.0,
+      "max": 98.0
+    },
+    "campaign": {
+      "min": 1.0,
+      "max": 56.0
+    },
+    "pdays": {
+      "min": 0.0,
+      "max": 999.0
+    },
+    "previous": {
+      "min": 0.0,
+      "max": 7.0
+    },
+    "emp.var.rate": {
+      "min": -3.4,
+      "max": 1.4
+    },
+    "cons.price.idx": {
+      "min": 92.201,
+      "max": 94.767
+    },
+    "cons.conf.idx": {
+      "min": -50.8,
+      "max": -26.9
+    },
+    "euribor3m": {
+      "min": 0.634,
+      "max": 5.045
+    },
+    "nr.employed": {
+      "min": 4963.6,
+      "max": 5228.1
+    }
+  },
+  "decision_threshold": 0.5,
+  "positive_rate": 0.11266271614532737,
+  "training_rows": 41176,
+  "random_state": 42,
+  "metrics": {
+    "Accuracy": 0.8305002428363283,
+    "Precision": 0.3595438175270108,
+    "Recall": 0.6454741379310345,
+    "F1-Score": 0.4618350038550501,
+    "ROC-AUC": 0.8001396821857953
+  },
+  "training_data": "data/processed/bank_model.csv",
+  "sklearn_version": "1.7.2"
+}
